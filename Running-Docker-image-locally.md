@@ -8,7 +8,7 @@ Solution is to mount local credentials file as a volume:
 Import adapter also needs AET dictionary JSON to support C-MOVE and Storage Commitment service:
 
 ```shell
--v /path/to/HealthcareProjects/AETs.json:/AETs
+-v /path/to/AETs.json:/AETs
 ```
 
 Example of full command:
