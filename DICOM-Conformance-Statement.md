@@ -14,6 +14,8 @@ DICOM Import Adapter will query the configured DICOMWeb address via QIDO-RS and 
 C-FIND query on the ModalitiesInStudy tag will result in 1 QIDO-RS query per modality (sending multiple values in ModalitiesInStudy tag is not part of standard, but commonly used by DIMSE clients).
 Multiple values in other tags are not supported (UID lists should be valid, but are currently not supported by healthcare api).
 
+Import Adapter can return up to 50000 instance results or 5000 study/series results for single query.
+
 Supported search parameters: https://cloud.google.com/healthcare/docs/dicom#search_parameters .
 
 Accepted presentation contexts:
