@@ -19,6 +19,7 @@ docker run \
 -v /path/to/google_credentials.json:/credentials -e GOOGLE_APPLICATION_CREDENTIALS='/credentials' \
 -v /path/to/AETs.json:/AETs \
 ${TAG} \
+gcr.io/cloud-healthcare-containers/healthcare-api-dicom-dicomweb-adapter-import:0.1.1 \
 --aet_dictionary=/AETs \
 --dimse_aet=IMPORTADAPTER \
 --dimse_port=2579 \
