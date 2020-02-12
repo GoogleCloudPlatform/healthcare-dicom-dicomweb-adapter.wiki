@@ -6,7 +6,7 @@ If no filter matches, instances will be routed to '--dicomweb_address'.
 WARNING: Matching tags with a hex value greater than pixeldata (7FE0,0010) is not supported.
 
 The following configuration needs to be added to the dicom-adapter.yaml file to use C-STORE routing. 
-Please see the [Deployment using Kubernetes](#deployment-using-kubernetes) section for more information.
+Please see the [Deployment using Kubernetes](https://github.com/GoogleCloudPlatform/healthcare-dicom-dicomweb-adapter#deployment-using-kubernetes) section for more information.
 ```yaml
 env:
 - name: ENV_DESTINATION_CONFIG_JSON
