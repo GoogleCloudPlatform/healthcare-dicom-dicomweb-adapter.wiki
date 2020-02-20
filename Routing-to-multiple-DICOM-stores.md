@@ -1,3 +1,5 @@
+**NOTE**: This feature is only available in v0.1.14+ of the import adapter.
+
 Import adapter C-STORE service supports routing to multiple DICOM stores based on tags in the incoming instance and the client AE title.
 Filter is in the format of a QidoRS query, with the additional option of specifying the AETitle for matching against the calling client AET.
 Empty filter will match all instances.
