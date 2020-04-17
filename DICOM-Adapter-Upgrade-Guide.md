@@ -1,4 +1,25 @@
-## Import Adapter
+## To version 0.2.0
+
+Due to changed entrypoint in Import/Export Adapter images, this part of yaml configuration
+
+```
+command:
+            - "/import/bin/import" (or "/export/bin/export")
+            ... (adapter parameters)
+```
+
+changed to:
+
+```
+args:
+            ... (adapter parameters)
+```
+
+
+
+## To version 0.1.1
+
+### Import Adapter
 Users must make the following changes to their `dicom_adapter.yaml` file.
 
 * The container image URL must be updated to the new gcr.io URL.
@@ -12,7 +33,7 @@ Users must make the following changes to their `dicom_adapter.yaml` file.
 
   Note that C-STORE will still work with the deprecated parameters --dicomweb_addr and --dicomweb_stow_path, however C-FIND, C-MOVE, and Storage Commitment will not.
 
-## Export Adapter
+### Export Adapter
 Users must make the following changes to their `dicom_adapter.yaml` file.
 
 * The container image URL must be updated to the new gcr.io URL.
