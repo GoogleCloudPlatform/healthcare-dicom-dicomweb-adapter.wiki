@@ -11,7 +11,7 @@ If the flag --persistent_file_storage_location is not used then loading occurs w
 
 If the value for the flag --persistent_file_storage_location is specified in the format gs://bucket-id/some-directory, the file will be written to the specified project bucket. When using GCS to backup files is also necessary to set the following flags:
 
-* --gcs_backup_project_id=GCS_PROJECT_ID, where GCS_PROJECT_ID is the GSC project id in which the bucket was created
+* --gcs_backup_project_id=GCS_PROJECT_ID, where GCS_PROJECT_ID is the GCP project id in which the bucket was created
 * --oauth_scopes=https://www.googleapis.com/auth/cloud-platform
 
 If you are using Kubernetes, then in the file `dicom_adapter.yaml` change the arguments in the file as follows:
