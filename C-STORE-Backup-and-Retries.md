@@ -3,9 +3,10 @@ After a successful upload, the temporary file will be deleted. Also, the user ca
 
 The following arguments are used to configure the mode:
 * --persistent_file_storage_location: temporary location for storing files before send.
-* --persistent_file_upload_retry_amount: upload retry amount.
+* --persistent_file_upload_retry_amount: upload retry amount. (default 0).
 * --min_upload_delay: minimum delay before upload backup file (ms) (default 100ms).
 * --max_waiting_time_between_uploads: maximum waiting time between uploads (ms) (default 5000ms).
+* --http_error_codes_to_retry: list of HTTP error codes to retry. By default error codes >= 500 will be retried.
 
 If the flag --persistent_file_storage_location is not used then loading occurs without writing a temporary file.
 
