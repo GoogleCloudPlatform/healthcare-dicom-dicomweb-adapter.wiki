@@ -39,3 +39,20 @@ And command to create configmap from it:
 
 ```shell
 kubectl create configmap destination-config --from-file=destinations.json
+```
+
+The same destination map can be applied when running the adapter [locally with docker](https://github.com/GoogleCloudPlatform/healthcare-dicom-dicomweb-adapter/wiki/Running-Docker-image-locally), using the `--destinationConfigPath` flag and a local mount: 
+```shell
+docker run \
+-p 2579:2579 \
+-v /path/to/google_credentials.json:/credentials -e GOOGLE_APPLICATION_CREDENTIALS='/credentials' \
+-v path/to/destinations.json:/maps/destinations.json \
+${TAG} \
+gcr.io/cloud-healthcare-containers/healthcare-api-dicom-dicomweb-adapter-import:0.2.15 \
+--dimse_aet=IMPORTADAPTER \
+--dimse_port=2579 \
+--oauth_scopes=https://www.googleapis.com/auth/cloud-platform \
+--monitoring_project_id=${PROJECT} \
+--destination_config_path=/maps/destinations.json \
+--verbose
+```
