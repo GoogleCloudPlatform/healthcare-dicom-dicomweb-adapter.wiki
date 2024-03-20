@@ -32,7 +32,7 @@ gradle run -Dexec.args="--dimse_aet=IMPORTADAPTER --dimse_port=4008 --dicomweb_a
 ```
 # STOW-RS Retries due to HTTP 409
 
-If you try to insert the same DICOM instance, based on MD5 hash, as what has been ingested for a particular Study/Series/Instance UID (triplet), then you will receive an `HTTP 200` response. If you try to insert a different DICOM instance, based on MD5 hash, for a particular triplet, then you will normally receive an `HTTP 409` (Conflict) error code. This use case can occur often when there are slight updates to patient information or other metadata in a study, before it is read by a radiologist.
+If you try to insert a DICOM instance with a Study/Series/Instance UID (triplet) equal to one previously inserted, then you will receive an `HTTP 409` (Conflict) error code. This use case can occur often when there are slight updates to patient information or other metadata in a study, before it is read by a radiologist.
 
 This is the primary reason we added the `--stow_overwrite` flag. When provided, and a number of retries > 1 is specified, the import adapter will effectively perform an HTTP DELETE on the DICOM instance that has returned with an HTTP 409 error code and then reattempt the STOW-RS operation, up to the number of retries configured. This flag exists to allow the previously discuss workflow to occur using DICOMweb.
 
